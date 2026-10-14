@@ -6,7 +6,8 @@ import { analyze } from "../src/core/pipeline";
 import { solveSat } from "../src/core/sat";
 import { fromFold, toFold } from "../src/core/fold-format";
 import { EXAMPLES } from "../src/core/examples";
-import { vec } from "../src/core/geom";
+import { dist, near, vec } from "../src/core/geom";
+import { apply } from "../src/core/fold";
 
 const crease = (ax: number, ay: number, bx: number, by: number, kind: Crease["kind"]): Crease => ({
   a: vec(ax, ay),
@@ -105,6 +106,19 @@ describe("folding", () => {
       expect(a.problem).toBeNull();
     });
   }
+});
+
+describe("bird base", () => {
+  it("puts petal tips and leg tips a full side length apart", () => {
+    const a = analyze(normalize(EXAMPLES.find((e) => e.name === "Bird base")!.creases()));
+    const corners = [vec(0, 0), vec(1, 0), vec(1, 1), vec(0, 1)].map((p) => {
+      const v = a.graph.vertices.findIndex((q) => near(q, p));
+      const f = a.graph.faces.findIndex((face) => face.includes(v));
+      return apply(a.folded!.transforms[f], p);
+    });
+    const span = Math.max(...corners.flatMap((p) => corners.map((q) => dist(p, q))));
+    expect(span).toBeCloseTo(1, 6);
+  });
 });
 
 describe("FOLD format", () => {

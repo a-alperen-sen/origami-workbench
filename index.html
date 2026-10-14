@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Origami Workbench</title>
+  </head>
+  <body>
+    <header class="toolbar">
+      <div class="group" role="radiogroup" aria-label="Tool">
+        <button data-tool="M" title="Mountain crease (M)"><span class="swatch mountain"></span>Mountain</button>
+        <button data-tool="V" title="Valley crease (V)"><span class="swatch valley"></span>Valley</button>
+        <button data-tool="F" title="Auxiliary line (A)"><span class="swatch aux"></span>Aux</button>
+        <button data-tool="toggle" title="Swap mountain/valley (T)">Swap M/V</button>
+        <button data-tool="delete" title="Delete crease (D)">Delete</button>
+      </div>
+      <div class="group">
+        <label>Grid <select id="grid">
+          <option>2</option><option>4</option><option selected>8</option><option>16</option><option>32</option>
+        </select></label>
+        <label>Example <select id="example"><option value="">—</option></select></label>
+      </div>
+      <div class="group">
+        <button id="undo" title="Undo (Ctrl+Z)">Undo</button>
+        <button id="redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
+        <button id="clear">Clear</button>
+        <button id="import">Import FOLD</button>
+        <button id="export">Export FOLD</button>
+        <input id="file" type="file" accept=".fold,.json,application/json" hidden />
+      </div>
+    </header>
+    <main>
+      <section class="panel">
+        <h2>Crease pattern</h2>
+        <div id="editor" class="canvas"></div>
+      </section>
+      <section class="panel">
+        <h2>Folded <button id="flip" title="Turn the model over (F)">Turn over</button></h2>
+        <div id="folded" class="canvas"></div>
+      </section>
+    </main>
+    <footer id="status" class="status"></footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
