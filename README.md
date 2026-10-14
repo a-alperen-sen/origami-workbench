@@ -1,0 +1,1 @@
+Should cover full pipeline: Designing the crease pattern, collapsing the crease pattern, shaping folds, and creating tutorial diagrams automatically from shaping folds. 
